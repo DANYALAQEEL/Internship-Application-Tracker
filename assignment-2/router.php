@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Router for PHP's built-in web server (php -S), which ignores .htaccess.
  *
  *   Local:   php -S 127.0.0.1:8080 -t assignment-2 assignment-2/router.php
- *   Railway: php -S 0.0.0.0:${PORT:-8080} -t /app /app/router.php
+ *   Docker / Render: php -S 0.0.0.0:${PORT:-8080} -t /app /app/router.php
  *
  * Returning false tells the built-in server to serve/execute the requested file.
  */

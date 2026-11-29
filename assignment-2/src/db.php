@@ -6,7 +6,7 @@ require_once dirname(__DIR__) . '/sql/seed.php';
 
 /**
  * Location of the SQLite file.
- * INTERNTRACK_DB_PATH wins (tests, Railway volume); otherwise storage/interntrack.sqlite.
+ * INTERNTRACK_DB_PATH wins (tests, persistent volume mount); otherwise storage/interntrack.sqlite.
  */
 function getDbPath(): string
 {
