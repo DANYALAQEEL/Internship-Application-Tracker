@@ -13,6 +13,16 @@ A responsive, single-page web application that helps a university student record
 | **Repository** | [https://github.com/DANYALAQEEL/Internship-Application-Tracker](https://github.com/DANYALAQEEL/Internship-Application-Tracker) |
 | **Live URL** | [https://danyalaqeel.github.io/Internship-Application-Tracker/](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
 
+> **Note:** the sections below document **Assignment 1**. Assignment 2 has its own README, linked in the table that follows.
+
+## Project Stages
+
+| Stage | Folder | Technology | Documentation | Live URL |
+| :--- | :--- | :--- | :--- | :--- |
+| **Assignment 1** | [`assignment-1/`](assignment-1/) | Client-side HTML / CSS / JavaScript (no backend) | This README | [GitHub Pages](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
+| **Assignment 2** | [`assignment-2/`](assignment-2/) | PHP 8.5, PDO SQLite, Fetch API, session auth, CSRF protection | [`assignment-2/README.md`](assignment-2/README.md) | `https://<RAILWAY_URL_PENDING>` |
+| **Assignment 3** | `assignment-3/` | Planned MERN extension (not yet implemented) | — | — |
+
 ---
 
 ## Table of Contents
@@ -83,6 +93,7 @@ Internship-Application-Tracker/
 │   ├── js/
 │   │   └── app.js          # Data, rendering, search/filter, validation, dialog logic
 │   └── assets/             # Placeholder folder (currently empty); not referenced by the code
+├── assignment-2/           # PHP 8.5 + PDO SQLite + Fetch version (see assignment-2/README.md)
 ├── docs/
 │   ├── PROJECT_BRIEF.md    # Requirements, data model, sample dataset, validation rules
 │   ├── wireframe.md        # Interface layouts and component specification
@@ -102,6 +113,7 @@ Internship-Application-Tracker/
 | [`docs/wireframe.md`](docs/wireframe.md) | Desktop, tablet, mobile and dialog layouts, as implemented |
 | [`docs/design-note.md`](docs/design-note.md) | User and problem, WDLC stages, client-side vs server-side, responsive strategy |
 | [`docs/CSS_AUDIT.md`](docs/CSS_AUDIT.md) | Layout, contrast and accessibility audit of the stylesheet |
+| [`assignment-2/README.md`](assignment-2/README.md) | Assignment 2: database, JSON API, security, setup, deployment, verification |
 
 ---
 
@@ -126,6 +138,8 @@ The page loads `css/style.css` and `js/app.js` using relative paths, so keep the
 If you prefer to serve the folder with a static file server of your own choice, that also works, but it is not required.
 
 **Troubleshooting:** if the page shows an empty table with no dashboard numbers, JavaScript is disabled or `js/app.js` was not found next to `index.html`.
+
+To run **Assignment 2** (PHP), see [`assignment-2/README.md`](assignment-2/README.md).
 
 ---
 
@@ -209,6 +223,8 @@ Initial dashboard values: Total 6, Under Review 1, Interviewing 1, Offers 1, Rej
 - Do not enter private or sensitive information; it is not stored anywhere, but this is a prototype.
 - Because validation happens only in the browser, a user could bypass it using developer tools. Server-side validation is outside the scope of this assignment.
 
+*(These limitations describe Assignment 1 only. Assignment 2 adds database persistence, accounts and server-side validation; see [`assignment-2/README.md`](assignment-2/README.md).)*
+
 ---
 
 ## 10. Responsive Design
@@ -262,18 +278,20 @@ The screenshots below were captured from the fully interactive working applicati
 | **Add / Edit Modal Dialog** | [`docs/screenshots/dialog-add.png`](docs/screenshots/dialog-add.png) | Native HTML5 `<dialog>` opened in modal mode with backdrop overlay and form inputs. |
 | **Inline Validation States** | [`docs/screenshots/dialog-validation.png`](docs/screenshots/dialog-validation.png) | Inline red validation error messages displayed under invalid form fields with automatic first-field focus. |
 
+Assignment 2 screenshots are listed in [`assignment-2/README.md`](assignment-2/README.md#9-screenshots).
+
 ---
 
 ## 13. Assignment Scope and Future Development
 
 **In scope (Assignment 1):** semantic HTML, CSS (selectors, box model, Grid/Flexbox, at least two breakpoints), JavaScript (variables, functions, arrays, conditionals, DOM events), a form with browser validation, at least two meaningful interactions (here: search, status filtering, add/edit/delete with live counters), empty and invalid-input handling, six sample records, a wireframe and a design note — all working without a backend.
 
-**Planned later stages** (from the course assignment brief; **none are implemented here**):
+**Later stages:**
 
-| Assignment | Planned focus |
-| :--- | :--- |
-| Assignment 2 | PHP with PDO and a database, a JSON endpoint used with Fetch/async-await, server-side validation, output encoding, session ownership and CSRF protection |
-| Assignment 3 | React interface, Express REST API, MongoDB, authentication and ownership/role checks, plus a new feature and tests |
+| Assignment | Focus | Status |
+| :--- | :--- | :--- |
+| Assignment 2 | PHP with PDO and a database, a JSON endpoint used with Fetch/async-await, server-side validation, output encoding, session ownership and CSRF protection | Implemented in [`assignment-2/`](assignment-2/) — see [`assignment-2/README.md`](assignment-2/README.md) |
+| Assignment 3 | React interface, Express REST API, MongoDB, authentication and ownership/role checks, plus a new feature and tests | Planned; **not implemented** |
 
 ---
 
@@ -287,6 +305,8 @@ Generative AI assistance was used strictly in a supportive, consultative capacit
 
 **Student Declaration:**
 The author (DANYAL AQEEL) understands all architectural decisions, styling rules, and JavaScript logic implemented in this repository, and is fully prepared to explain, defend, and modify all submitted code.
+
+*(This disclosure covers Assignment 1. The Assignment 2 disclosure is in [`assignment-2/README.md`](assignment-2/README.md#10-ai-assistance-disclosure).)*
 
 ---
 

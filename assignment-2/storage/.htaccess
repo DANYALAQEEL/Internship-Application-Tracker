@@ -1,0 +1,13 @@
+# assignment-2/storage/.htaccess
+# Blocks ALL direct HTTP access to the SQLite database, WAL/journal files and
+# any session files stored in this directory (Apache 2.4 and 2.2 syntax).
+# NOTE: nginx and `php -S` ignore .htaccess. On those servers, move storage/
+# outside the web root or add an equivalent `deny all` rule.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

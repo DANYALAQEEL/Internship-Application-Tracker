@@ -23,3 +23,21 @@ Thumbs.db
 *.log
 tmp/
 temp/
+
+# --- InternTrack Assignment 2: runtime data (never commit) ---
+assignment-2/storage/*.sqlite*
+assignment-2/storage/*.db*
+assignment-2/storage/sessions/
+# keep the access-control file tracked
+!assignment-2/storage/.htaccess
+
+# --- PHP / test artifacts ---
+*.err
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+interntrack_tests_*/
+php-error.log
+.phpunit.result.cache
+.php-cs-fixer.cache
+.env

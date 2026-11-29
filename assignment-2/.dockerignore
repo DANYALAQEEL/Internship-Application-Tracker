@@ -1,0 +1,6 @@
+storage/*.sqlite*
+storage/*.db*
+storage/sessions/
+docs/
+tests/
+.git/
