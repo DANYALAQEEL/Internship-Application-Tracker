@@ -9,7 +9,7 @@
 | **Roll Number** | 503823 |
 | **GitHub repository** | [https://github.com/DANYALAQEEL/Internship-Application-Tracker](https://github.com/DANYALAQEEL/Internship-Application-Tracker) |
 | **Assignment 1 live URL** | [https://danyalaqeel.github.io/Internship-Application-Tracker/](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
-| **Assignment 2 live URL** | [https://<RAILWAY_URL_PENDING>](https://<RAILWAY_URL_PENDING>) |
+| **Assignment 2 live URL** | [https://interntrack-a2.onrender.com](https://interntrack-a2.onrender.com) |
 
 A server-backed version of the Assignment 1 tracker: PHP 8.5 with PDO and SQLite stores each student's applications, a JSON API serves them, and the browser talks to it with `fetch` and `async/await`.
 
@@ -23,7 +23,7 @@ A server-backed version of the Assignment 1 tracker: PHP 8.5 with PDO and SQLite
 4. [JSON API Reference](#4-json-api-reference)
 5. [Security and Protections](#5-security-and-protections)
 6. [Local Setup and Run Steps](#6-local-setup-and-run-steps)
-7. [Deployment on Railway](#7-deployment-on-railway)
+7. [Deployment on Render](#7-deployment-on-render)
 8. [Automated and Browser Verification](#8-automated-and-browser-verification)
 9. [Screenshots](#9-screenshots)
 10. [AI Assistance Disclosure](#10-ai-assistance-disclosure)
@@ -208,18 +208,31 @@ To start over with fresh sample data: `php sql/seed.php --reset`.
 
 ---
 
-## 7. Deployment on Railway
+## 7. Deployment on Render
 
-1. Create a Railway service from the GitHub repository and set **Root Directory** to `/assignment-2` (Railway then builds the `Dockerfile`).
-2. Add a **Volume** mounted at `/data`.
-3. Set the variables:
-   - `INTERNTRACK_DB_PATH=/data/interntrack.sqlite`
-   - `INTERNTRACK_SESSION_PATH=/data/sessions`
-   - `RAILWAY_RUN_UID=0` (so the mounted `/data` volume is writable)
-4. Deploy and generate a public domain. The container runs `php -S 0.0.0.0:${PORT:-8080} -t /app /app/router.php`.
-5. The database and demo accounts are created automatically on the first request.
+Assignment 2 is deployed as a **Render Free Web Service** built from the [`Dockerfile`](Dockerfile).
 
-Live URL: [https://<RAILWAY_URL_PENDING>](https://<RAILWAY_URL_PENDING>)
+| Render setting | Value |
+| :--- | :--- |
+| Service type | Web Service |
+| Language | Docker |
+| Root Directory | `assignment-2` |
+| Instance Type | Free |
+
+The container runs `php -S 0.0.0.0:${PORT:-8080} -t /app /app/router.php`, so `router.php` applies the path protections described in [§5](#5-security-and-protections).
+
+**Database on Render Free**
+
+- No persistent disk is attached on Render's free tier, so the SQLite file `/app/storage/interntrack.sqlite` lives on the container's own filesystem.
+- On every cold start, restart or redeploy the database is recreated automatically and the demo accounts (`danyal`, `ayesha`) and their sample applications are seeded again (see [§3](#3-database-schema-and-seeding)). Any data added while the container was running is not kept across those events.
+- For this reason `INTERNTRACK_DB_PATH` is **left unset** on Render Free.
+- `INTERNTRACK_DB_PATH` and `INTERNTRACK_SESSION_PATH` remain supported (see [§6](#6-local-setup-and-run-steps)) for deployments that have a persistent volume mounted, for example `INTERNTRACK_DB_PATH=/data/interntrack.sqlite` and `INTERNTRACK_SESSION_PATH=/data/sessions` with a volume at `/data`.
+
+**Keeping the service awake**
+
+Render's free tier spins a service down after about 15 minutes of inactivity, which delays the next request. To avoid that delay during evaluation, an **UptimeRobot** monitor sends an HTTP request to `https://interntrack-a2.onrender.com/` every **5 minutes**.
+
+Live URL: [https://interntrack-a2.onrender.com](https://interntrack-a2.onrender.com)
 
 ---
 

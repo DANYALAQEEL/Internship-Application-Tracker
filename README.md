@@ -20,7 +20,7 @@ A responsive, single-page web application that helps a university student record
 | Stage | Folder | Technology | Documentation | Live URL |
 | :--- | :--- | :--- | :--- | :--- |
 | **Assignment 1** | [`assignment-1/`](assignment-1/) | Client-side HTML / CSS / JavaScript (no backend) | This README | [GitHub Pages](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
-| **Assignment 2** | [`assignment-2/`](assignment-2/) | PHP 8.5, PDO SQLite, Fetch API, session auth, CSRF protection | [`assignment-2/README.md`](assignment-2/README.md) | `https://<RAILWAY_URL_PENDING>` |
+| **Assignment 2** | [`assignment-2/`](assignment-2/) | PHP 8.5, PDO SQLite, Fetch API, session auth, CSRF protection | [`assignment-2/README.md`](assignment-2/README.md) | [Render](https://interntrack-a2.onrender.com) |
 | **Assignment 3** | `assignment-3/` | Planned MERN extension (not yet implemented) | — | — |
 
 ---
