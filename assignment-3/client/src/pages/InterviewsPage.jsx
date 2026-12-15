@@ -54,8 +54,7 @@ export function InterviewsPage() {
 
   return (
     <AppShell
-      title="Interview Schedule"
-      subtitle="Track every technical screen, architecture panel, and HR call across your pipeline"
+      title="Interviews"
       actions={
         <Link
           to="/applications"

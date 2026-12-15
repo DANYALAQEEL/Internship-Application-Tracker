@@ -12,7 +12,6 @@ import {
   CheckCircle,
   Briefcase,
   TrendUp,
-  UsersThree,
   Sparkle,
 } from '@phosphor-icons/react';
 import { apiFetch } from '../lib/api';
@@ -25,6 +24,12 @@ import {
   EmptyState,
   ToastBanner,
 } from '../components/GlassUI';
+import {
+  SpotlightCard,
+  LivePulseDot,
+  StaggerReveal,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 
 export function PublicPortalPage() {
   const { user, isAuthenticated, isAdmin } = useAuth();
@@ -53,7 +58,7 @@ export function PublicPortalPage() {
       setCategories(data.categories || []);
       setOpportunities(data.featuredOpportunities || []);
     } catch (err) {
-      setError(err.message || 'Unable to load public placement data.');
+      setError(err.message || 'Unable to load placement data.');
     } finally {
       setLoading(false);
     }
@@ -93,7 +98,7 @@ export function PublicPortalPage() {
 
   const handleTrackOpportunity = async (opp) => {
     if (!isAuthenticated) {
-      navigate(`/auth?next=/applications`);
+      navigate('/auth?next=/applications');
       return;
     }
     setTrackingId(opp.id);
@@ -102,11 +107,11 @@ export function PublicPortalPage() {
         method: 'POST',
       });
       setTrackedIds((prev) => new Set(prev).add(opp.id));
-      setToast({ type: 'success', message: res.message || `${opp.company} added to your tracker.` });
+      setToast({ type: 'success', message: res.message || `${opp.company} added.` });
     } catch (err) {
       setToast({
         type: err.status === 409 ? 'info' : 'error',
-        message: err.message || 'Could not track opportunity.',
+        message: err.message || 'Could not track role.',
       });
     } finally {
       setTrackingId(null);
@@ -122,48 +127,37 @@ export function PublicPortalPage() {
     statusCounts: { Applied: 0, 'Under Review': 0, Interview: 0, Offered: 0, Rejected: 0 },
   };
 
+  const spotlightOpp = opportunities[0] || null;
+  const remainingOpps = opportunities.slice(1);
+
   return (
     <div className="min-h-[100dvh] flex flex-col">
-      {/* Frosted Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#081319]/75 backdrop-blur-xl">
+      {/* Minimal Frosted Navbar */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#071117]/70 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center text-slate-950 shadow-md">
               <Compass size={19} weight="bold" />
             </div>
-            <div className="leading-none">
-              <span className="font-display font-bold text-lg tracking-tight text-white">
-                Intern<span className="text-teal-300">Track</span>
-              </span>
-              <span className="hidden sm:block text-[10px] font-mono-num uppercase tracking-widest text-slate-400">
-                NUST SEECS · Placement Hub
-              </span>
-            </div>
+            <span className="font-display font-bold text-lg tracking-tight text-white">
+              Intern<span className="text-teal-300">Track</span>
+            </span>
           </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-            <a href="#opportunities" className="hover:text-teal-300 transition">
-              Open Internships
-            </a>
-            <a href="#portals" className="hover:text-teal-300 transition">
-              Portals
-            </a>
-          </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               to={isAdmin ? '/admin' : '/auth?portal=admin'}
-              className="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-emerald-200 bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-400/25 inline-flex items-center gap-1.5 transition"
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-emerald-200 bg-emerald-500/12 hover:bg-emerald-500/22 border border-emerald-400/25 inline-flex items-center gap-1.5 transition"
             >
               <ShieldCheck size={16} weight="duotone" />
-              <span>Admin Portal</span>
+              <span>Admin</span>
             </Link>
 
             <Link
               to={isAuthenticated ? '/dashboard' : '/auth'}
-              className="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-teal-400 hover:bg-teal-300 inline-flex items-center gap-1.5 transition active:scale-[0.98]"
+              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-teal-400 hover:bg-teal-300 inline-flex items-center gap-1.5 transition active:scale-[0.98]"
             >
-              <span>{isAuthenticated ? `Workspace (${user.username})` : 'Student Sign In'}</span>
+              <span>{isAuthenticated ? `@${user.username}` : 'Sign In'}</span>
               <ArrowRight size={15} weight="bold" />
             </Link>
           </div>
@@ -171,197 +165,151 @@ export function PublicPortalPage() {
       </header>
 
       <main className="flex-1">
-        {/* Asymmetric Split Hero */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+        {/* Asymmetric Hero — High Contrast, Zero Filler */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-20 lg:pb-20">
           {error && (
             <div className="mb-6">
               <ErrorBanner message={error} onRetry={loadOverview} />
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Editorial Column */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Focal Headline */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/12 border border-teal-400/25 text-xs font-medium text-teal-200">
-                <Sparkle size={14} weight="fill" className="text-teal-300" />
-                <span>CS-344 Full-Stack MERN Platform · Live MongoDB Telemetry</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-mono-num text-teal-200">
+                <LivePulseDot />
+                <span>{loading ? 'Syncing' : `${metrics.activeOpportunities} Live Roles`} · NUST SEECS</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
-                Navigate every internship from{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-300">
-                  application to offer.
-                </span>
+              <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-white leading-[1.02]">
+                Track internships.
+                <span className="block text-teal-300 mt-1">Land offers.</span>
               </h1>
 
-              <p className="text-base text-slate-300/90 leading-relaxed max-w-xl">
-                Explore curated software, AI, and security internships vetted by the Career
-                Placement Office, track your personal pipeline with interview round schedules, and
-                analyze placement conversion in real time.
+              <p className="text-base text-slate-300/85 max-w-md leading-relaxed">
+                Curated roles, live interview schedules, and placement telemetry in one focused workspace.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   to={isAuthenticated ? '/dashboard' : '/auth'}
-                  className="px-5 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-teal-400 hover:bg-teal-300 inline-flex items-center gap-2 transition shadow-lg shadow-teal-950/40 active:scale-[0.98]"
+                  className="px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-teal-400 hover:bg-teal-300 inline-flex items-center gap-2 transition active:scale-[0.98]"
                 >
-                  <Briefcase size={18} weight="bold" />
-                  <span>{isAuthenticated ? 'Open My Dashboard' : 'Launch Student Workspace'}</span>
+                  <span>{isAuthenticated ? 'Open Dashboard' : 'Enter Workspace'}</span>
                   <ArrowRight size={16} weight="bold" />
                 </Link>
 
-                <Link
-                  to={isAdmin ? '/admin' : '/auth?portal=admin'}
-                  className="px-5 py-3 rounded-xl text-sm font-semibold text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] inline-flex items-center gap-2 transition active:scale-[0.98]"
+                <a
+                  href="#opportunities"
+                  className="px-5 py-3 rounded-xl text-sm font-semibold text-slate-200 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] transition"
                 >
-                  <ShieldCheck size={18} weight="duotone" className="text-emerald-300" />
-                  <span>Go to Admin Dashboard</span>
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.08] max-w-lg">
-                <div>
-                  <p className="text-2xl font-display font-bold font-mono-num text-white">
-                    {loading ? '—' : metrics.activeOpportunities}
-                  </p>
-                  <p className="text-xs text-slate-400">Open Roles</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-display font-bold font-mono-num text-teal-300">
-                    {loading ? '—' : `${metrics.interviewRate}%`}
-                  </p>
-                  <p className="text-xs text-slate-400">Interview Rate</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-display font-bold font-mono-num text-emerald-300">
-                    {loading ? '—' : metrics.totalApplications}
-                  </p>
-                  <p className="text-xs text-slate-400">Tracked Apps</p>
-                </div>
+                  Browse Roles
+                </a>
               </div>
             </div>
 
-            {/* Right Live Frosted Cockpit Preview (BlurAdmin aesthetic) */}
+            {/* Right Focal Glass Telemetry Card */}
             <div className="lg:col-span-6">
-              <GlassPanel strong className="p-5 sm:p-6 space-y-5">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
-                  <div>
-                    <p className="text-[11px] font-mono-num uppercase tracking-widest text-teal-300">
-                      Live Cohort Telemetry
-                    </p>
-                    <h2 className="font-display text-base font-bold text-white mt-0.5">
-                      SEECS Placement Pulse
-                    </h2>
+              <SpotlightCard focal className="p-6 sm:p-7 space-y-6 group">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <LivePulseDot color="bg-teal-400" />
+                    <span className="text-xs font-mono-num uppercase tracking-widest text-teal-200">
+                      Cohort Placement Pulse
+                    </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono-num text-emerald-300 bg-emerald-500/12 border border-emerald-400/25 px-2.5 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    MongoDB Live
+                  <span className="text-xs font-mono-num text-slate-400">
+                    {metrics.totalApplications} tracked
                   </span>
                 </div>
 
                 {loading ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <SkeletonBlock className="h-24 rounded-xl" />
                     <SkeletonBlock className="h-24 rounded-xl" />
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <KpiRingCard
-                      label="Interview Conversion"
+                      label="Interview Rate"
                       value={`${metrics.interviewRate}%`}
                       percent={metrics.interviewRate}
-                      sublabel="Cohort average"
                       icon={TrendUp}
                       accentColor="#2dd4bf"
                     />
                     <KpiRingCard
-                      label="Active Students"
-                      value={metrics.totalStudents}
-                      percent={Math.min(100, metrics.offerRate + 40)}
-                      sublabel={`${metrics.statusCounts.Offered} offers logged`}
-                      icon={UsersThree}
+                      label="Offer Conversion"
+                      value={`${metrics.offerRate}%`}
+                      percent={metrics.offerRate}
+                      sublabel={`${metrics.statusCounts.Offered} offers`}
+                      icon={Sparkle}
                       accentColor="#34d399"
                     />
                   </div>
                 )}
 
-                {/* Pipeline Breakdown Bars */}
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold uppercase tracking-wider text-slate-300">
-                      Anonymized Pipeline Distribution
-                    </span>
-                    <span className="font-mono-num text-slate-400">
-                      {metrics.totalApplications} records
-                    </span>
+                {/* Minimal Stacked Pipeline Bar */}
+                <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
+                  <div className="h-2.5 w-full rounded-full bg-white/[0.07] overflow-hidden flex">
+                    {[
+                      { val: metrics.statusCounts.Offered, color: '#34d399' },
+                      { val: metrics.statusCounts.Interview, color: '#209e91' },
+                      { val: metrics.statusCounts['Under Review'], color: '#38bdf8' },
+                      { val: metrics.statusCounts.Applied, color: '#64748b' },
+                    ].map((seg, i) => {
+                      const pct = metrics.totalApplications
+                        ? (seg.val / metrics.totalApplications) * 100
+                        : 0;
+                      return (
+                        <div
+                          key={i}
+                          style={{ width: `${pct}%`, backgroundColor: seg.color }}
+                          className="h-full transition-all duration-500"
+                        />
+                      );
+                    })}
                   </div>
-                  {[
-                    { label: 'Interview & Offered', val: metrics.statusCounts.Interview + metrics.statusCounts.Offered, color: '#2dd4bf' },
-                    { label: 'Under Review', val: metrics.statusCounts['Under Review'], color: '#38bdf8' },
-                    { label: 'Applied', val: metrics.statusCounts.Applied, color: '#94a3b8' },
-                  ].map((row) => {
-                    const pct = metrics.totalApplications
-                      ? Math.round((row.val / metrics.totalApplications) * 100)
-                      : 0;
-                    return (
-                      <div key={row.label} className="space-y-1">
-                        <div className="flex justify-between text-xs">
-                          <span className="text-slate-300">{row.label}</span>
-                          <span className="font-mono-num text-slate-300">{pct}%</span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
-                          <div
-                            className="h-full rounded-full transition-all duration-500"
-                            style={{ width: `${pct}%`, backgroundColor: row.color }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-num text-slate-400">
+                    <span className="text-emerald-300">Offered {metrics.statusCounts.Offered}</span>
+                    <span className="text-teal-300">Interview {metrics.statusCounts.Interview}</span>
+                    <span className="text-sky-300">Review {metrics.statusCounts['Under Review']}</span>
+                    <span>Applied {metrics.statusCounts.Applied}</span>
+                  </div>
                 </div>
-              </GlassPanel>
+              </SpotlightCard>
             </div>
           </div>
         </section>
 
-        {/* Public Curated Internship Opportunities Board */}
+        {/* Asymmetric Curated Opportunities Bento */}
         <section
           id="opportunities"
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-6"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-mono-num uppercase tracking-widest text-teal-300">
-                Public Opportunity Board
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                Curated Internships Open Now
-              </h2>
-              <p className="text-sm text-slate-400 mt-1">
-                Published by the Career Placement Office. Track any role into your personal
-                workspace in one click.
-              </p>
-            </div>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Open Internships
+            </h2>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative">
                 <MagnifyingGlass
-                  size={16}
+                  size={15}
                   className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
                 />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search company, stack, city..."
-                  className="pl-9 pr-3.5 py-2 rounded-xl text-sm glass-input w-60"
+                  placeholder="Search role or company..."
+                  className="pl-9 pr-3.5 py-2 rounded-xl text-sm glass-input w-56"
                 />
               </div>
               <select
                 aria-label="Filter by work mode"
                 value={workMode}
                 onChange={(e) => setWorkMode(e.target.value)}
-                className="px-3.5 py-2 rounded-xl text-sm glass-input"
+                className="px-3 py-2 rounded-xl text-sm glass-input"
               >
                 <option value="All">All Modes</option>
                 <option value="Remote">Remote</option>
@@ -390,20 +338,19 @@ export function PublicPortalPage() {
           </div>
 
           {boardLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {[1, 2, 3].map((i) => (
-                <GlassPanel key={i} className="p-5 space-y-3">
-                  <SkeletonBlock className="h-5 w-32" />
-                  <SkeletonBlock className="h-4 w-48" />
-                  <SkeletonBlock className="h-16 w-full" />
-                </GlassPanel>
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <GlassPanel className="md:col-span-8 p-6 h-48">
+                <SkeletonBlock className="h-full w-full" />
+              </GlassPanel>
+              <GlassPanel className="md:col-span-4 p-6 h-48">
+                <SkeletonBlock className="h-full w-full" />
+              </GlassPanel>
             </div>
           ) : opportunities.length === 0 ? (
             <EmptyState
               icon={Briefcase}
-              title="No matching internship postings"
-              description="Try clearing your search query or switching to a different category."
+              title="No matching roles"
+              description="Clear your search or try another category."
               action={
                 <button
                   type="button"
@@ -414,62 +361,53 @@ export function PublicPortalPage() {
                   }}
                   className="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-400 text-slate-950 cursor-pointer"
                 >
-                  Reset Filters
+                  Reset
                 </button>
               }
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {opportunities.map((opp) => {
-                const isTracked = trackedIds.has(opp.id);
-                return (
-                  <GlassPanel
-                    key={opp.id}
-                    className="p-5 flex flex-col justify-between gap-4 hover:border-teal-400/30 transition-colors"
-                  >
+            <StaggerReveal className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              {/* #1 Spotlight Featured Role (Asymmetric 7-col focal anchor) */}
+              {spotlightOpp && (
+                <StaggerItem className="md:col-span-7">
+                  <SpotlightCard focal className="p-6 sm:p-7 h-full flex flex-col justify-between gap-6 group">
                     <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="text-xs font-mono-num uppercase tracking-wider text-teal-300">
-                            {opp.category}
-                          </span>
-                          <h3 className="font-display text-lg font-bold text-white mt-0.5">
-                            {opp.company}
-                          </h3>
-                          <p className="text-sm font-medium text-slate-200">{opp.position}</p>
-                        </div>
-                        {opp.featured && (
-                          <span className="text-[10px] font-mono-num uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 shrink-0">
-                            Featured
-                          </span>
-                        )}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono-num uppercase tracking-widest text-teal-200 px-2.5 py-0.5 rounded-full bg-teal-400/15 border border-teal-400/30">
+                          Spotlight · {spotlightOpp.category}
+                        </span>
+                        <span className="text-xs font-mono-num text-amber-200 inline-flex items-center gap-1">
+                          <Clock size={14} />
+                          Due {spotlightOpp.deadline}
+                        </span>
                       </div>
 
-                      <p className="text-xs text-slate-300/85 leading-relaxed line-clamp-3">
-                        {opp.description}
-                      </p>
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                          {spotlightOpp.company}
+                        </h3>
+                        <p className="text-base font-medium text-teal-100/90 mt-0.5">
+                          {spotlightOpp.position}
+                        </p>
+                      </div>
 
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-400">
-                        <span className="inline-flex items-center gap-1">
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        {spotlightOpp.stipend && (
+                          <span className="text-lg font-display font-bold font-mono-num text-emerald-300">
+                            {spotlightOpp.stipend}
+                          </span>
+                        )}
+                        <span className="text-xs text-slate-300 inline-flex items-center gap-1">
                           <MapPin size={14} className="text-teal-300" />
-                          {opp.location} ({opp.workMode})
-                        </span>
-                        <span className="inline-flex items-center gap-1 font-mono-num">
-                          <Clock size={14} className="text-amber-300" />
-                          Due {opp.deadline}
+                          {spotlightOpp.location} · {spotlightOpp.workMode}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {opp.stipend && (
-                          <span className="text-[11px] font-mono-num px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-200 border border-teal-400/20">
-                            {opp.stipend}
-                          </span>
-                        )}
-                        {(opp.tags || []).map((tag) => (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {(spotlightOpp.tags || []).map((tag) => (
                           <span
                             key={tag}
-                            className="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.05] text-slate-300 border border-white/[0.08]"
+                            className="text-[11px] px-2.5 py-0.5 rounded-md bg-white/[0.07] text-slate-200 border border-white/[0.1]"
                           >
                             {tag}
                           </span>
@@ -477,108 +415,156 @@ export function PublicPortalPage() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
-                      {opp.applyUrl ? (
+                    <div className="pt-4 border-t border-white/[0.1] flex items-center justify-between gap-3">
+                      {spotlightOpp.applyUrl ? (
                         <a
-                          href={opp.applyUrl}
+                          href={spotlightOpp.applyUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs font-medium text-slate-300 hover:text-teal-300 inline-flex items-center gap-1 transition"
+                          className="text-xs font-medium text-slate-200 hover:text-teal-300 inline-flex items-center gap-1"
                         >
-                          <span>Careers Page</span>
+                          <span>Careers</span>
                           <ArrowSquareOut size={14} />
                         </a>
                       ) : (
-                        <span className="text-xs text-slate-500">Direct portal</span>
+                        <span />
                       )}
 
                       <button
                         type="button"
-                        disabled={trackingId === opp.id || isTracked}
-                        onClick={() => handleTrackOpportunity(opp)}
-                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer active:scale-[0.98] ${
-                          isTracked
+                        disabled={trackingId === spotlightOpp.id || trackedIds.has(spotlightOpp.id)}
+                        onClick={() => handleTrackOpportunity(spotlightOpp)}
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer active:scale-[0.98] ${
+                          trackedIds.has(spotlightOpp.id)
                             ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'
-                            : 'bg-teal-400/90 hover:bg-teal-300 text-slate-950'
+                            : 'bg-teal-400 hover:bg-teal-300 text-slate-950'
                         }`}
                       >
-                        {isTracked ? (
+                        {trackedIds.has(spotlightOpp.id) ? (
                           <>
-                            <CheckCircle size={14} weight="fill" />
+                            <CheckCircle size={15} weight="fill" />
                             <span>Tracked</span>
                           </>
                         ) : (
                           <>
-                            <BookmarkSimple size={14} weight="bold" />
-                            <span>{trackingId === opp.id ? 'Adding...' : 'Track Role'}</span>
+                            <BookmarkSimple size={15} weight="bold" />
+                            <span>{trackingId === spotlightOpp.id ? 'Adding...' : 'Track Role'}</span>
                           </>
                         )}
                       </button>
                     </div>
-                  </GlassPanel>
+                  </SpotlightCard>
+                </StaggerItem>
+              )}
+
+              {/* Compact High-Signal Role Tiles (5-col paired + 2-col grid below) */}
+              {remainingOpps.map((opp, idx) => {
+                const isTracked = trackedIds.has(opp.id);
+                const colSpan = idx === 0 ? 'md:col-span-5' : 'md:col-span-6';
+                return (
+                  <StaggerItem key={opp.id} className={colSpan}>
+                    <SpotlightCard className="p-5 h-full flex flex-col justify-between gap-4 group">
+                      <div className="space-y-2.5">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <h3 className="font-display text-lg font-bold text-white truncate">
+                              {opp.company}
+                            </h3>
+                            <p className="text-sm text-slate-300 truncate">{opp.position}</p>
+                          </div>
+                          {opp.stipend && (
+                            <span className="text-xs font-mono-num font-semibold text-teal-200 bg-teal-500/15 border border-teal-400/25 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0">
+                              {opp.stipend}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin size={13} className="text-teal-300" />
+                            {opp.location} ({opp.workMode})
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-mono-num">
+                            <Clock size={13} className="text-amber-300" />
+                            {opp.deadline}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-1.5">
+                          {(opp.tags || []).slice(0, 2).map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11px] px-2 py-0.5 rounded bg-white/[0.05] text-slate-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          disabled={trackingId === opp.id || isTracked}
+                          onClick={() => handleTrackOpportunity(opp)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer active:scale-[0.98] shrink-0 ${
+                            isTracked
+                              ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'
+                              : 'bg-white/[0.08] hover:bg-teal-400 hover:text-slate-950 text-white'
+                          }`}
+                        >
+                          {isTracked ? (
+                            <>
+                              <CheckCircle size={14} weight="fill" />
+                              <span>Tracked</span>
+                            </>
+                          ) : (
+                            <>
+                              <BookmarkSimple size={14} weight="bold" />
+                              <span>{trackingId === opp.id ? 'Adding...' : 'Track'}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </SpotlightCard>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerReveal>
           )}
         </section>
 
-        {/* Role-Aware Portal Entry Strip */}
-        <section id="portals" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <GlassPanel className="p-6 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <span className="text-xs font-mono-num uppercase tracking-widest text-teal-300">
-                  Student Role
-                </span>
-                <h3 className="font-display text-xl font-bold text-white">
-                  Personal Internship Workspace
-                </h3>
-                <p className="text-sm text-slate-300/85">
-                  Manage your private applications, update statuses inline, log multi-round
-                  interview schedules, and export a printable summary report.
-                </p>
-              </div>
-              <div>
-                <Link
-                  to={isAuthenticated ? '/dashboard' : '/auth'}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-400 hover:bg-teal-300 text-slate-950 transition"
-                >
-                  <span>Enter Student Dashboard</span>
-                  <ArrowRight size={16} weight="bold" />
-                </Link>
-              </div>
-            </GlassPanel>
-
-            <GlassPanel className="p-6 flex flex-col justify-between gap-4 border-emerald-400/20">
-              <div className="space-y-2">
-                <span className="text-xs font-mono-num uppercase tracking-widest text-emerald-300">
-                  Admin / Advisor Role
-                </span>
-                <h3 className="font-display text-xl font-bold text-white">
-                  Career Placement Admin Dashboard
-                </h3>
-                <p className="text-sm text-slate-300/85">
-                  Monitor cohort-wide placement conversion, publish curated internship listings to
-                  the public board above, and manage student/admin roles.
-                </p>
-              </div>
-              <div>
-                <Link
-                  to={isAdmin ? '/admin' : '/auth?portal=admin'}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35 transition"
-                >
-                  <ShieldCheck size={17} weight="duotone" />
-                  <span>Open Admin Portal</span>
-                  <ArrowRight size={16} weight="bold" />
-                </Link>
-              </div>
-            </GlassPanel>
-          </div>
+        {/* Sleek Single-Line Portal Switcher Dock */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <GlassPanel className="px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <LivePulseDot color="bg-teal-400" />
+              <span className="font-display font-semibold text-sm text-white">
+                Ready to manage your pipeline?
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to={isAuthenticated ? '/dashboard' : '/auth'}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-400 hover:bg-teal-300 text-slate-950 inline-flex items-center gap-1.5 transition"
+              >
+                <span>Student Workspace</span>
+                <ArrowRight size={14} weight="bold" />
+              </Link>
+              <Link
+                to={isAdmin ? '/admin' : '/auth?portal=admin'}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 inline-flex items-center gap-1.5 transition"
+              >
+                <ShieldCheck size={15} weight="duotone" />
+                <span>Admin Console</span>
+              </Link>
+            </div>
+          </GlassPanel>
         </section>
       </main>
 
-      <footer className="border-t border-white/[0.08] py-6 px-4 text-center text-xs text-slate-400">
-        InternTrack · CS-344 Web Engineering Assignment 3 (MERN Stack) · Danyal Aqeel (503823)
+      <footer className="border-t border-white/[0.07] py-5 px-4 text-center text-xs text-slate-500">
+        InternTrack · CS-344 MERN · Danyal Aqeel (503823)
       </footer>
 
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />

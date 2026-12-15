@@ -8,6 +8,7 @@ import {
   Plus,
   ArrowRight,
   Clock,
+  VideoCamera,
 } from '@phosphor-icons/react';
 import { apiFetch } from '../lib/api';
 import { AppShell } from '../components/AppShell';
@@ -21,6 +22,12 @@ import {
 } from '../components/GlassUI';
 import { StatusDonutPanel, VelocityAreaChart } from '../components/Charts';
 import { ApplicationModal } from '../components/ApplicationModal';
+import {
+  SpotlightCard,
+  LivePulseDot,
+  StaggerReveal,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 
 export function DashboardPage() {
   const [applications, setApplications] = useState([]);
@@ -59,7 +66,7 @@ export function DashboardPage() {
     try {
       await apiFetch('/api/applications', { method: 'POST', body: payload });
       setModalOpen(false);
-      setToast({ type: 'success', message: `${payload.company} added to your pipeline.` });
+      setToast({ type: 'success', message: `${payload.company} added.` });
       await loadData();
     } finally {
       setSubmitting(false);
@@ -80,10 +87,12 @@ export function DashboardPage() {
     timeline: [],
   };
 
+  const nextScheduled =
+    upcoming.find((iv) => iv.outcome === 'Scheduled') || upcoming[0] || null;
+
   return (
     <AppShell
       title="Dashboard"
-      subtitle="BlurAdmin-inspired frosted telemetry cockpit for your internship pipeline"
       actions={
         <button
           type="button"
@@ -104,49 +113,92 @@ export function DashboardPage() {
       {loading ? (
         <DashboardSkeleton />
       ) : (
-        <div className="space-y-6">
+        <StaggerReveal className="space-y-6">
+          {/* HERO FOCAL SPOTLIGHT — Immediate Visual Anchor */}
+          {nextScheduled && (
+            <StaggerItem>
+              <SpotlightCard focal className="p-5 sm:p-6 group">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-mono-num uppercase tracking-widest text-teal-200">
+                      <LivePulseDot color="bg-teal-300" />
+                      <span>Next Priority Focus</span>
+                    </div>
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-white truncate">
+                      {nextScheduled.company}{' '}
+                      <span className="text-teal-300 font-semibold">— {nextScheduled.round}</span>
+                    </h2>
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+                      <span className="font-mono-num inline-flex items-center gap-1.5 text-teal-200">
+                        <Clock size={14} />
+                        {new Date(nextScheduled.scheduledAt).toLocaleString()}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <VideoCamera size={14} className="text-sky-300" />
+                        {nextScheduled.mode}
+                      </span>
+                      {nextScheduled.interviewer && (
+                        <span className="text-slate-400">{nextScheduled.interviewer}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <StatusBadge status={nextScheduled.outcome} />
+                    <Link
+                      to="/interviews"
+                      className="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-400 hover:bg-teal-300 text-slate-950 inline-flex items-center gap-1.5 transition"
+                    >
+                      <span>Schedule</span>
+                      <ArrowRight size={14} weight="bold" />
+                    </Link>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </StaggerItem>
+          )}
+
           {/* Row 1: 4 BlurAdmin Circular KPI Ring Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <StaggerItem className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <KpiRingCard
-              label="Total Applications"
+              label="Total Applied"
               value={s.total}
               percent={s.responseRate}
-              sublabel={`${s.responseRate}% response rate`}
+              sublabel={`${s.responseRate}% response`}
               icon={Briefcase}
               accentColor="#2dd4bf"
             />
             <KpiRingCard
-              label="Interview Stage"
+              label="Interviews"
               value={s.interview}
               percent={s.interviewRate}
-              sublabel={`${s.interviewRate}% reached interview`}
+              sublabel={`${s.interviewRate}% conversion`}
               icon={TrendUp}
               accentColor="#209e91"
             />
             <KpiRingCard
-              label="Offers Received"
+              label="Offers"
               value={s.offered}
               percent={s.offerRate}
-              sublabel={`${s.offerRate}% offer conversion`}
+              sublabel={`${s.offerRate}% rate`}
               icon={Trophy}
               accentColor="#34d399"
             />
             <KpiRingCard
-              label="Upcoming Rounds"
+              label="Upcoming"
               value={s.upcomingInterviewsCount}
               percent={Math.min(100, s.upcomingInterviewsCount * 25)}
-              sublabel={`${upcoming.length} total logged rounds`}
+              sublabel={`${upcoming.length} logged`}
               icon={CalendarCheck}
               accentColor="#38bdf8"
             />
-          </div>
+          </StaggerItem>
 
-          {/* Row 2: Pipeline Channels Donut + Application Velocity Area Chart */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Row 2: Pipeline Channels Donut + Submission Velocity */}
+          <StaggerItem className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-7">
               <StatusDonutPanel
                 title="Pipeline Channels"
-                subtitle="Live breakdown across all internship stages"
                 total={s.total}
                 counts={{
                   Applied: s.applied,
@@ -158,72 +210,22 @@ export function DashboardPage() {
               />
             </div>
             <div className="lg:col-span-5">
-              <VelocityAreaChart timeline={s.timeline} title="Submission Velocity" />
+              <VelocityAreaChart timeline={s.timeline} title="Velocity" />
             </div>
-          </div>
+          </StaggerItem>
 
-          {/* Row 3: Upcoming Interview Feed + Recent Applications */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <GlassPanel className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
-                      Interview Feed
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">Scheduled &amp; recent rounds</p>
-                  </div>
-                  <Link
-                    to="/interviews"
-                    className="text-xs font-medium text-teal-300 hover:text-teal-200 inline-flex items-center gap-1"
-                  >
-                    <span>All rounds</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-
-                {upcoming.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-8 text-center">
-                    No interview rounds logged yet. Open any application to schedule one.
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {upcoming.slice(0, 4).map((iv) => (
-                      <div
-                        key={iv.id}
-                        className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-start justify-between gap-3"
-                      >
-                        <div className="min-w-0 space-y-1">
-                          <p className="text-sm font-semibold text-white truncate">
-                            {iv.company} — {iv.round}
-                          </p>
-                          <p className="text-xs text-slate-400 truncate">{iv.position}</p>
-                          <p className="text-[11px] font-mono-num text-teal-300 inline-flex items-center gap-1">
-                            <Clock size={12} />
-                            {new Date(iv.scheduledAt).toLocaleDateString()} · {iv.mode}
-                          </p>
-                        </div>
-                        <StatusBadge status={iv.outcome} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </GlassPanel>
-
-            <GlassPanel className="lg:col-span-7 p-5 sm:p-6">
+          {/* Row 3: Clean Recent Applications Table */}
+          <StaggerItem>
+            <GlassPanel className="p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
-                    Recent Applications
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Latest entries in your tracker</p>
-                </div>
+                <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
+                  Recent Applications
+                </h3>
                 <Link
                   to="/applications"
                   className="text-xs font-medium text-teal-300 hover:text-teal-200 inline-flex items-center gap-1"
                 >
-                  <span>Manage all</span>
+                  <span>View all</span>
                   <ArrowRight size={13} />
                 </Link>
               </div>
@@ -257,8 +259,8 @@ export function DashboardPage() {
                 </table>
               </div>
             </GlassPanel>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerReveal>
       )}
 
       <ApplicationModal

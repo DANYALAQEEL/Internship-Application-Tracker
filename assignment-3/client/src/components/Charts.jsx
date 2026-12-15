@@ -24,7 +24,7 @@ const STATUS_PALETTE = [
 
 export function StatusDonutPanel({
   title = 'Pipeline Channels',
-  subtitle = 'Distribution across internship stages',
+  subtitle = '',
   counts = {},
   total = 0,
 }) {
@@ -41,10 +41,10 @@ export function StatusDonutPanel({
     <GlassPanel className="p-5 sm:p-6 flex flex-col justify-between h-full">
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
             {title}
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>
+          {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
         </div>
         <span className="text-xs font-mono-num px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/[0.08] text-teal-300 whitespace-nowrap shrink-0">
           {total} total
@@ -130,11 +130,11 @@ export function VelocityAreaChart({ timeline = [], title = 'Application Velocity
 
   return (
     <GlassPanel className="p-5 sm:p-6 flex flex-col justify-between h-full">
-      <div className="mb-4">
-        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
+      <div className="mb-4 flex items-center justify-between">
+        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
           {title}
         </h3>
-        <p className="text-xs text-slate-400 mt-0.5">Monthly submissions trend</p>
+        <span className="text-[11px] font-mono-num text-slate-400">Monthly</span>
       </div>
       <div className="h-52 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -186,11 +186,11 @@ export function TopCompaniesBarChart({ companies = [] }) {
   const safeData = companies.length > 0 ? companies : [{ company: 'No data', count: 0 }];
   return (
     <GlassPanel className="p-5 sm:p-6 h-full flex flex-col justify-between">
-      <div className="mb-4">
-        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
-          Top Target Companies
+      <div className="mb-4 flex items-center justify-between">
+        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
+          Top Companies
         </h3>
-        <p className="text-xs text-slate-400 mt-0.5">Cohort-wide applications per employer</p>
+        <span className="text-[11px] font-mono-num text-slate-400">Cohort</span>
       </div>
       <div className="h-52 w-full">
         <ResponsiveContainer width="100%" height="100%">

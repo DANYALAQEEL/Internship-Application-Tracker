@@ -182,16 +182,15 @@ export function AdminPortalPage() {
 
   return (
     <AppShell
-      title="Career Placement Admin Portal"
-      subtitle="Role-protected cohort analytics, user permissions, and public board publishing"
+      title="Admin Console"
       actions={
         <button
           type="button"
           onClick={() => setShowOppForm((v) => !v)}
-          className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 inline-flex items-center gap-1.5 transition cursor-pointer"
+          className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 inline-flex items-center gap-1.5 transition cursor-pointer active:scale-[0.98]"
         >
           <Plus size={16} weight="bold" />
-          <span>{showOppForm ? 'Close Form' : 'Publish Opportunity'}</span>
+          <span>{showOppForm ? 'Close' : 'Publish Role'}</span>
         </button>
       }
     >
@@ -331,34 +330,34 @@ export function AdminPortalPage() {
           {/* Row 1: 4 Cohort KPI Ring Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <KpiRingCard
-              label="Registered Students"
+              label="Students"
               value={summary.studentCount}
               percent={Math.min(100, summary.totalUsers * 20)}
-              sublabel={`${summary.adminCount} admin account(s)`}
+              sublabel={`${summary.adminCount} admin`}
               icon={UsersThree}
               accentColor="#2dd4bf"
             />
             <KpiRingCard
-              label="Cohort Applications"
+              label="Applications"
               value={summary.totalApplications}
               percent={summary.interviewConversion}
-              sublabel={`${summary.totalInterviews} interviews logged`}
+              sublabel={`${summary.totalInterviews} rounds`}
               icon={Briefcase}
               accentColor="#209e91"
             />
             <KpiRingCard
-              label="Placement Offer Rate"
+              label="Offer Rate"
               value={`${summary.placementRate}%`}
               percent={summary.placementRate}
-              sublabel={`${summary.interviewConversion}% interview conversion`}
+              sublabel={`${summary.interviewConversion}% interview`}
               icon={TrendUp}
               accentColor="#34d399"
             />
             <KpiRingCard
-              label="Public Postings"
+              label="Live Roles"
               value={summary.activeOpportunities}
               percent={Math.min(100, summary.activeOpportunities * 15)}
-              sublabel="Live on Public Board"
+              sublabel="Public board"
               icon={Megaphone}
               accentColor="#38bdf8"
             />
@@ -368,8 +367,7 @@ export function AdminPortalPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-7">
               <StatusDonutPanel
-                title="Cohort Pipeline Health"
-                subtitle="Aggregated across all enrolled students"
+                title="Cohort Pipeline"
                 total={summary.totalApplications}
                 counts={summary.statusCounts}
               />
@@ -383,14 +381,11 @@ export function AdminPortalPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <GlassPanel className="lg:col-span-7 p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
-                    Public Board Opportunities ({overview.opportunities.length})
-                  </h3>
-                  <p className="text-xs text-slate-400">Managed exclusively by Admin role</p>
-                </div>
+                <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
+                  Public Board ({overview.opportunities.length})
+                </h3>
                 <Link to="/" className="text-xs font-medium text-teal-300 hover:text-teal-200">
-                  View Public Board
+                  Open Board
                 </Link>
               </div>
               <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
@@ -421,12 +416,9 @@ export function AdminPortalPage() {
             </GlassPanel>
 
             <GlassPanel className="lg:col-span-5 p-5 sm:p-6 space-y-4">
-              <div>
-                <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
-                  Accounts &amp; Roles ({overview.users.length})
-                </h3>
-                <p className="text-xs text-slate-400">Promote or demote account permissions</p>
-              </div>
+              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
+                Roles ({overview.users.length})
+              </h3>
               <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                 {overview.users.map((u) => {
                   const isSelf = u.id === user?.id;
@@ -462,12 +454,9 @@ export function AdminPortalPage() {
 
           {/* Row 4: Recent Cohort Applications */}
           <GlassPanel className="p-5 sm:p-6 space-y-4">
-            <div>
-              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
-                Recent Cohort Activity
-              </h3>
-              <p className="text-xs text-slate-400">Latest student applications across the department</p>
-            </div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-100">
+              Cohort Activity
+            </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
