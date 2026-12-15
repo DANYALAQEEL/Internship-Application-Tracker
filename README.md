@@ -13,7 +13,7 @@ A responsive, single-page web application that helps a university student record
 | **Repository** | [https://github.com/DANYALAQEEL/Internship-Application-Tracker](https://github.com/DANYALAQEEL/Internship-Application-Tracker) |
 | **Live URL** | [https://danyalaqeel.github.io/Internship-Application-Tracker/](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
 
-> **Note:** the sections below document **Assignment 1**. Assignment 2 has its own README, linked in the table that follows.
+> **Note:** the sections below document **Assignment 1**. Assignments 2 and 3 have their own READMEs, linked in the table that follows.
 
 ## Project Stages
 
@@ -21,7 +21,7 @@ A responsive, single-page web application that helps a university student record
 | :--- | :--- | :--- | :--- | :--- |
 | **Assignment 1** | [`assignment-1/`](assignment-1/) | Client-side HTML / CSS / JavaScript (no backend) | This README | [GitHub Pages](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
 | **Assignment 2** | [`assignment-2/`](assignment-2/) | PHP 8.5, PDO SQLite, Fetch API, session auth, CSRF protection | [`assignment-2/README.md`](assignment-2/README.md) | [Render](https://interntrack-a2.onrender.com) |
-| **Assignment 3** | `assignment-3/` | Planned MERN extension (not yet implemented) | — | — |
+| **Assignment 3** | [`assignment-3/`](assignment-3/) | MERN (MongoDB, Express, React 19, Node.js), JWT/RBAC, frosted-glass UI, Public Portal, Admin Dashboard | [`assignment-3/README.md`](assignment-3/README.md) | Local full-stack demo (see setup steps) |
 
 ---
 
