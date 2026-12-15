@@ -11,6 +11,7 @@
 | **GitHub repository** | [https://github.com/DANYALAQEEL/Internship-Application-Tracker](https://github.com/DANYALAQEEL/Internship-Application-Tracker) |
 | **Assignment 1 live URL** | [https://danyalaqeel.github.io/Internship-Application-Tracker/](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
 | **Assignment 2 live URL** | [https://interntrack-a2.onrender.com/](https://interntrack-a2.onrender.com/) |
+| **Assignment 3 live URL** | [https://interntrack-a3.onrender.com](https://interntrack-a3.onrender.com) (Render free tier + MongoDB Atlas M0; first request after idle may take ~50 s) |
 
 A full-stack **MongoDB, Express, React, and Node.js (MERN)** evolution of **InternTrack**. It carries forward every core workflow from Assignments 1 and 2, replaces the frontend with a dark frosted-glass telemetry interface inspired by BlurAdmin, adds an **attractive Public Portal** with a live curated internship board, introduces **multi-round Interview Scheduling**, and enforces **role-aware authorization (`student` vs `admin`)** backed by Mongoose validation and automated API tests.
 
@@ -163,6 +164,8 @@ All endpoints return JSON and use standard HTTP status codes (`200`, `201`, `400
 ## 6. Local Setup, Seeding & Run Steps
 
 **Prerequisites:** Node.js 20+ (verified on Node `v24.22.3`) and MongoDB running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas URI in `server/.env`).
+
+> **Live deployment:** the Express API serves the built React app from one Render web service (see `render.yaml`) backed by MongoDB Atlas. Local steps below.
 
 ### 1. Configure & Start the Express API (`:5000`)
 

@@ -21,7 +21,7 @@ A responsive, single-page web application that helps a university student record
 | :--- | :--- | :--- | :--- | :--- |
 | **Assignment 1** | [`assignment-1/`](assignment-1/) | Client-side HTML / CSS / JavaScript (no backend) | This README | [GitHub Pages](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
 | **Assignment 2** | [`assignment-2/`](assignment-2/) | PHP 8.5, PDO SQLite, Fetch API, session auth, CSRF protection | [`assignment-2/README.md`](assignment-2/README.md) | [Render](https://interntrack-a2.onrender.com) |
-| **Assignment 3** | [`assignment-3/`](assignment-3/) | MERN (MongoDB, Express, React 19, Node.js), JWT/RBAC, frosted-glass UI, Public Portal, Admin Dashboard | [`assignment-3/README.md`](assignment-3/README.md) | Local full-stack demo (see setup steps) |
+| **Assignment 3** | [`assignment-3/`](assignment-3/) | MERN (MongoDB, Express, React 19, Node.js), JWT/RBAC, frosted-glass UI, Public Portal, Admin Dashboard | [`assignment-3/README.md`](assignment-3/README.md) | [Render](https://interntrack-a3.onrender.com) |
 
 ---
 
