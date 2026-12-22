@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import publicRoutes from './routes/public.js';
 import authRoutes from './routes/auth.js';
 import applicationRoutes from './routes/applications.js';
+import checklistRoutes from './routes/checklists.js';
 import adminRoutes from './routes/admin.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
@@ -61,6 +62,7 @@ export function createApp() {
   app.use('/api/public', publicRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/applications', applicationRoutes);
+  app.use('/api/checklists', checklistRoutes);
   app.use('/api/admin', adminRoutes);
 
   const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
