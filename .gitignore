@@ -42,14 +42,21 @@ php-error.log
 .php-cs-fixer.cache
 .env
 
-# --- InternTrack Assignment 3: MERN dependencies & secrets (never commit) ---
+# --- InternTrack Assignment 3 & Group Project: MERN dependencies & secrets (never commit) ---
 node_modules/
 assignment-3/server/.env
 assignment-3/server/.env.local
 assignment-3/client/.env
 assignment-3/client/.env.local
 assignment-3/client/dist/
+project/server/.env
+project/server/.env.local
+project/client/.env
+project/client/.env.local
+project/client/dist/
 coverage/
 !.env.example
 !assignment-3/server/.env.example
 !assignment-3/client/.env.example
+!project/server/.env.example
+!project/client/.env.example

@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-950: #060f14;
+  --color-obsidian-900: #0a171f;
+  --color-obsidian-800: #10242f;
+  --color-teal-accent: #209e91;
+  --color-teal-bright: #2dd4bf;
+  --color-emerald-glow: #34d399;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: #071117;
+  color: #edf5f7;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous BlurAdmin-inspired atmospheric emerald-teal bokeh backdrop */
+.aurora-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 46% at 28% 36%, rgba(45, 212, 191, 0.34) 0%, rgba(20, 118, 108, 0.16) 45%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 74% 26%, rgba(52, 211, 153, 0.26) 0%, rgba(16, 94, 86, 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 54% 48% at 62% 84%, rgba(14, 165, 233, 0.18) 0%, rgba(15, 76, 92, 0.1) 46%, transparent 72%),
+    radial-gradient(ellipse 40% 38% at 12% 82%, rgba(32, 158, 145, 0.22) 0%, transparent 68%),
+    linear-gradient(155deg, #071117 0%, #0b1f27 52%, #08151d 100%);
+}
+
+/* Subtle architectural grid */
+.aurora-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 30%, transparent 100%);
+}
+
+/* True translucent frosted glass with crisp specular top-edge refraction */
+.glass-panel {
+  background: linear-gradient(160deg, rgba(16, 34, 43, 0.52) 0%, rgba(9, 21, 28, 0.62) 100%);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 44px -22px rgba(2, 10, 14, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(160deg, rgba(16, 36, 46, 0.72) 0%, rgba(9, 20, 27, 0.82) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 28px 60px -24px rgba(2, 10, 14, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Hero focal highlight surface — draws the eye first */
+.glass-focal {
+  background: linear-gradient(135deg, rgba(20, 62, 66, 0.58) 0%, rgba(11, 27, 36, 0.72) 65%, rgba(16, 48, 52, 0.56) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  box-shadow:
+    0 24px 54px -24px rgba(10, 82, 78, 0.52),
+    inset 0 1px 0 rgba(153, 246, 228, 0.24);
+}
+
+.glass-sidebar {
+  background: rgba(7, 17, 23, 0.76);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-input {
+  background: rgba(7, 16, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #edf5f7;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(45, 212, 191, 0.65);
+  box-shadow: 0 0 0 3px rgba(32, 158, 145, 0.22);
+  background: rgba(9, 21, 28, 0.85);
+}
+
+.glass-input option {
+  background-color: #0d1d26;
+  color: #edf5f7;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 17, 23, 0.45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 179, 188, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.45);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .aurora-canvas,
+  .aurora-grid,
+  .no-print {
+    display: none !important;
+  }
+  .glass-panel,
+  .glass-panel-strong,
+  .glass-focal {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    color: #0f172a !important;
+  }
+}
