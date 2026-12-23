@@ -5,7 +5,7 @@
 | **Course** | CS 344 — Web Engineering (Fall 2026) · Group Project (100 Marks) |
 | **Approved Idea** | **#11 — Internship Application Tracker** (*Group-Level Product Extension*) |
 | **Instructor / Class** | Dr. Khurram Shahzad · BESE-15AB |
-| **Team Members** | **Danyal Aqeel** (`503823`, Lead Architect) · **Murshad** (Document Readiness & Analytics) · **Manahil** (Deadlines, Privacy Vault & Exports) |
+| **Team Members** | **Danyal Aqeel** (`503823`, `@DANYALAQEEL`, Lead Architect · Issues #1–#2) · **Murshad Aziz** (`@murshadaziz`, Document Readiness & Analytics · PR #7, Issues #3–#4) · **Manahil** (`@manahilfaran`, Deadlines, Privacy Vault & Exports · PR #8, Issues #5–#6) |
 | **Baseline Extended** | Extends Assignment 3 (`assignment-3/`, tag `v3-assignment-3`) while preserving `assignment-1/`, `assignment-2/`, and `assignment-3/` untouched |
 
 ---
