@@ -3,8 +3,12 @@ import { User } from '../models/User.js';
 
 export const AUTH_COOKIE_NAME = 'interntrack_token';
 
-function getJwtSecret() {
-  return process.env.JWT_SECRET || 'interntrack_a3_fallback_dev_secret_change_me';
+export function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32 || secret.startsWith('replace_with_')) {
+    throw new Error('A valid JWT_SECRET (at least 32 characters) is required in environment config.');
+  }
+  return secret;
 }
 
 export function signAuthToken(user) {
@@ -21,10 +25,11 @@ export function signAuthToken(user) {
 
 export function setAuthCookie(res, token) {
   const isProd = process.env.NODE_ENV === 'production';
+  const sameSite = process.env.COOKIE_SAMESITE || 'lax';
   res.cookie(AUTH_COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: isProd ? 'none' : 'lax',
-    secure: isProd,
+    sameSite,
+    secure: isProd || sameSite === 'none',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -32,10 +37,11 @@ export function setAuthCookie(res, token) {
 
 export function clearAuthCookie(res) {
   const isProd = process.env.NODE_ENV === 'production';
+  const sameSite = process.env.COOKIE_SAMESITE || 'lax';
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: isProd ? 'none' : 'lax',
-    secure: isProd,
+    sameSite,
+    secure: isProd || sameSite === 'none',
     path: '/',
   });
 }

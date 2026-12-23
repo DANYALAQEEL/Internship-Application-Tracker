@@ -161,4 +161,20 @@ h4,
     backdrop-filter: none !important;
     color: #0f172a !important;
   }
+  .glass-panel *,
+  .glass-panel-strong *,
+  .glass-focal * {
+    color: #0f172a !important;
+    text-shadow: none !important;
+  }
+  table {
+    width: 100%;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

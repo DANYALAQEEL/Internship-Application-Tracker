@@ -140,6 +140,9 @@ export function ApplicationsPage() {
       });
       syncUpdatedApplication(res.application);
       setToast({ type: 'success', message: `${app.company} moved to ${nextStage}.` });
+      if (statusFilter !== 'All') {
+        await loadApplications();
+      }
     } catch (err) {
       setApplications(prev);
       setToast({ type: 'error', message: err.message || 'Could not update stage.' });
@@ -170,6 +173,9 @@ export function ApplicationsPage() {
     setInterviewApp(res.application);
     syncUpdatedApplication(res.application);
     setToast({ type: 'success', message: 'Interview round scheduled.' });
+    if (statusFilter !== 'All') {
+      await loadApplications();
+    }
   };
 
   const handleUpdateInterviewOutcome = async (appId, interviewId, outcome) => {

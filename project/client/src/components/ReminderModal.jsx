@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, BellRinging, Plus, Trash, ClockClockwise } from '@phosphor-icons/react';
 import { GlassPanel, StatusBadge } from './GlassUI';
+import { toLocalDateTimeInput } from '../lib/dateUtils';
 
 const CATEGORIES = ['Deadline', 'Assessment', 'Follow-up', 'Interview Prep', 'Offer Decision'];
 
@@ -13,13 +14,23 @@ export function ReminderModal({
   onDeleteReminder,
 }) {
   const [title, setTitle] = useState('');
-  const [dueAt, setDueAt] = useState(() => {
-    const d = new Date(Date.now() + 48 * 3600 * 1000);
-    return d.toISOString().slice(0, 16);
-  });
+  const [dueAt, setDueAt] = useState(() =>
+    toLocalDateTimeInput(new Date(Date.now() + 48 * 3600 * 1000))
+  );
   const [category, setCategory] = useState('Follow-up');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!application) return undefined;
+    setDueAt(toLocalDateTimeInput(new Date(Date.now() + 48 * 3600 * 1000)));
+    setError('');
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [application, onClose]);
 
   if (!application) return null;
 

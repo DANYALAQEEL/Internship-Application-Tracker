@@ -37,12 +37,14 @@ export function ReportPage() {
           <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/[0.08] text-xs text-slate-300 cursor-pointer">
             <input
               type="checkbox"
+              aria-label="Include private notes in downloads and printed reports"
               checked={includePrivate}
               onChange={(e) => setIncludePrivate(e.target.checked)}
               className="accent-teal-400"
             />
             <LockKey size={13} className="text-teal-300" />
-            <span className="hidden md:inline">Include Private Vault</span>
+            <span className="hidden sm:inline">Include Private Vault</span>
+            <span className="sm:hidden">Private</span>
           </label>
 
           <button

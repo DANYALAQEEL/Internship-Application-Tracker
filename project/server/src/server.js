@@ -3,7 +3,7 @@ import { connectDB } from './config/db.js';
 import { createApp } from './app.js';
 import { seedIfEmpty } from './seed/seed.js';
 
-const PORT = Number(process.env.PORT) || 5000;
+const PORT = Number(process.env.PORT) || 5050;
 
 async function start() {
   try {

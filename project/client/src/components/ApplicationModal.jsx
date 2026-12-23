@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, FloppyDisk, LockKey } from '@phosphor-icons/react';
 import { GlassPanel } from './GlassUI';
+import { toLocalDateInput } from '../lib/dateUtils';
 
 const STATUSES = [
   'Wishlist',
@@ -53,11 +54,17 @@ export function ApplicationModal({ open, initialData, onClose, onSubmit, submitt
           privateNotes: initialData.privateNotes || '',
         });
       } else {
-        setForm({ ...EMPTY_FORM, applicationDate: new Date().toISOString().slice(0, 10) });
+        setForm({ ...EMPTY_FORM, applicationDate: toLocalDateInput() });
       }
       setErrors({});
+      const onKeyDown = (e) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
     }
-  }, [open, initialData]);
+    return undefined;
+  }, [open, initialData, onClose]);
 
   if (!open) return null;
 

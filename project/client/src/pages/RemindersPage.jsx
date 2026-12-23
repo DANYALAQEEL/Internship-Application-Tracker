@@ -9,6 +9,7 @@ import {
   Clock,
 } from '@phosphor-icons/react';
 import { apiFetch } from '../lib/api';
+import { toLocalDateTimeInput } from '../lib/dateUtils';
 import { AppShell } from '../components/AppShell';
 import {
   GlassPanel,
@@ -49,7 +50,7 @@ export function RemindersPage() {
   const [selectedAppId, setSelectedAppId] = useState('');
   const [title, setTitle] = useState('');
   const [dueAt, setDueAt] = useState(() =>
-    new Date(Date.now() + 48 * 3600 * 1000).toISOString().slice(0, 16)
+    toLocalDateTimeInput(new Date(Date.now() + 48 * 3600 * 1000))
   );
   const [category, setCategory] = useState('Deadline');
   const [saving, setSaving] = useState(false);

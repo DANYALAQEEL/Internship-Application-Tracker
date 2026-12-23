@@ -71,32 +71,35 @@ MongoDB (Mongoose 8 Schemas + Validators + Compound Indexes)
 
 ## 4. Local Setup, Seeding & Running Automated Tests
 
-### 1. Start Backend (`http://127.0.0.1:5050`)
-```bash
-cd project/server
-cp .env.example .env
-npm install
-npm run seed:reset     # Seeds 5 accounts (danyal, murshad, manahil, ayesha, admin), 12 apps, 6 public roles
-npm start
-```
+### 1. Single-Service Production Mode (Recommended Demo — `http://127.0.0.1:5050`)
+Requires Node.js 20+ and MongoDB running locally on `127.0.0.1:27017`.
 
-### 2. Start Frontend (`http://127.0.0.1:5174`)
 ```bash
 cd project/client
-npm install
-npm run dev
+npm ci
+npm run build
+
+cd ../server
+npm ci
+cp .env.example .env   # set a 32+ char JWT_SECRET and ENABLE_DEMO_LOGIN=true for local demo
+npm run seed:reset     # seeds 5 accounts (danyal, murshad, manahil, ayesha, admin), 12 apps, 6 public roles
+npm start              # serves both API (/api/*) and built React client on http://127.0.0.1:5050
 ```
 
-### 3. Run All 4 Automated Test Suites (`39 / 39` Passing)
+### 2. Development Mode (Two Terminals)
+Run `npm run dev` in `project/server` (`:5050`) and `npm run dev` in `project/client` (`:5174`, proxying `/api` to `:5050`).
+
+### 3. Run All 5 Automated Test Files (`50 / 50` Integration Tests Across 9 Suites)
 ```bash
 cd project/server
 npm test
 ```
-Executes 4 isolated Supertest suites:
-- `tests/api.test.js` (25 core auth, CRUD, interview, RBAC & public board assertions)
-- `tests/stages.test.js` (5 Kanban stage transition, no-op `400`, invalid `422`, duration history & `403` assertions)
-- `tests/checklist.test.js` (5 default checklist, URL validation `422`, toggle/delete, cross-user `403`, and resume callback analytics assertions)
-- `tests/reminders-privacy-export.test.js` (4 strict owner-only `privateNotes` vs Admin/peer `403` isolation, overdue urgency + snooze, CSV formula-injection defense, and JSON export assertions)
+Executes 5 isolated Supertest files against dedicated test databases:
+- `tests/api.test.js` (25 core auth, CRUD, interview, RBAC & public board tests)
+- `tests/stages.test.js` (5 Kanban stage transition, no-op `400`, invalid `422`, duration history & `403` tests)
+- `tests/checklist.test.js` (5 default checklist, URL validation `422`, toggle/delete, cross-user `403`, and resume callback analytics tests)
+- `tests/reminders-privacy-export.test.js` (4 strict owner-only `privateNotes` vs Admin/peer `403` isolation, overdue urgency + snooze, CSV formula-injection mitigation, and JSON export tests)
+- `tests/hardening-regressions.test.js` (11 regression tests `T40–T50`: `0/5` initial readiness, `followUpDate` reminder sync/clear, reminder `403` & snooze `422`, JSON default/opt-in private notes, `HttpOnly` cookie lifecycle, Admin data minimization, upcoming-only interviews, and strict boolean validation)
 
 ### Demo Accounts (Shared Password: `InternTrack#2026`)
 - `danyal` — Student / Team Lead (6 applications across stages, checklists, reminders, private notes)

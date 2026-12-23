@@ -21,10 +21,15 @@ export function StageHistoryModal({ application, onClose }) {
       .finally(() => {
         if (active) setLoading(false);
       });
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       active = false;
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [application]);
+  }, [application, onClose]);
 
   if (!application) return null;
 

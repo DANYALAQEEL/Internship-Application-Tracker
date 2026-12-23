@@ -194,9 +194,41 @@ router.get('/', async (req, res, next) => {
 });
 
 /**
- * GET /api/applications/interviews/upcoming
+ * Synchronizes the auto-generated follow-up reminder when followUpDate is set, updated, or cleared.
+ * Preserves all manually scheduled reminders untouched.
  */
-router.get('/interviews/upcoming', async (req, res, next) => {
+function syncFollowUpReminder(app) {
+  const existingIdx = (app.reminders || []).findIndex(
+    (r) => r.source === 'followUp' && !r.completed
+  );
+  const dateStr = (app.followUpDate || '').trim();
+
+  if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    const dueAt = new Date(`${dateStr}T09:00:00.000Z`);
+    const title = `Follow up with ${String(app.company || 'recruiter').trim()}`;
+    if (existingIdx >= 0) {
+      app.reminders[existingIdx].dueAt = dueAt;
+      app.reminders[existingIdx].title = title;
+    } else {
+      app.reminders.push({
+        title,
+        dueAt,
+        category: 'Follow-up',
+        completed: false,
+        snoozedCount: 0,
+        source: 'followUp',
+      });
+    }
+  } else if (existingIdx >= 0) {
+    app.reminders[existingIdx].deleteOne();
+  }
+}
+
+/**
+ * GET /api/applications/interviews
+ * Full chronological interview list (past + upcoming) for the Interviews management page.
+ */
+router.get('/interviews', async (req, res, next) => {
   try {
     const apps = await Application.find({
       userId: req.user._id,
@@ -230,6 +262,46 @@ router.get('/interviews/upcoming', async (req, res, next) => {
 });
 
 /**
+ * GET /api/applications/interviews/upcoming
+ * Strictly upcoming scheduled interview rounds (excludes past and completed rounds).
+ */
+router.get('/interviews/upcoming', async (req, res, next) => {
+  try {
+    const apps = await Application.find({
+      userId: req.user._id,
+      'interviews.0': { $exists: true },
+    }).select('company position status location interviews');
+
+    const now = new Date();
+    const upcoming = [];
+    for (const app of apps) {
+      for (const iv of app.interviews) {
+        if (iv.outcome === 'Scheduled' && new Date(iv.scheduledAt) >= now) {
+          upcoming.push({
+            id: iv._id.toString(),
+            applicationId: app._id.toString(),
+            company: app.company,
+            position: app.position,
+            applicationStatus: app.status,
+            round: iv.round,
+            scheduledAt: iv.scheduledAt,
+            mode: iv.mode,
+            interviewer: iv.interviewer,
+            outcome: iv.outcome,
+            notes: iv.notes,
+          });
+        }
+      }
+    }
+
+    upcoming.sort((a, b) => new Date(a.scheduledAt) - new Date(b.scheduledAt));
+    return res.json({ interviews: upcoming });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+/**
  * POST /api/applications
  */
 router.post('/', async (req, res, next) => {
@@ -252,14 +324,18 @@ router.post('/', async (req, res, next) => {
       reminders,
     } = req.body || {};
 
-    const initialChecklist = Array.isArray(checklist) ? checklist : buildDefaultChecklist();
-    const initialReminders = Array.isArray(reminders) ? reminders : [];
-    if (followUpDate && initialReminders.length === 0 && /^\d{4}-\d{2}-\d{2}$/.test(followUpDate)) {
+    const initialChecklist = Array.isArray(checklist)
+      ? checklist
+      : buildDefaultChecklist().map((item) => ({ ...item, completed: false }));
+    const initialReminders = Array.isArray(reminders) ? [...reminders] : [];
+    if (followUpDate && /^\d{4}-\d{2}-\d{2}$/.test(followUpDate)) {
       initialReminders.push({
         title: `Follow up with ${String(company || 'recruiter').trim()}`,
         dueAt: new Date(`${followUpDate}T09:00:00.000Z`),
         category: 'Follow-up',
         completed: false,
+        snoozedCount: 0,
+        source: 'followUp',
       });
     }
 
@@ -347,6 +423,7 @@ router.post('/from-opportunity/:opportunityId', async (req, res, next) => {
           dueAt: new Date(`${opp.deadline}T18:00:00.000Z`),
           category: 'Deadline',
           completed: false,
+          source: 'opportunity',
         },
       ],
       stageHistory: [
@@ -498,6 +575,7 @@ router.put('/:id', async (req, res, next) => {
     app.workMode = workMode;
     app.stipend = stipend;
     app.followUpDate = followUpDate;
+    syncFollowUpReminder(app);
 
     if (status && status !== prevStage) {
       app.stageHistory.push({
@@ -546,6 +624,10 @@ router.patch('/:id', async (req, res, next) => {
       if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) {
         app[field] = req.body[field];
       }
+    }
+
+    if (Object.prototype.hasOwnProperty.call(req.body || {}, 'followUpDate')) {
+      syncFollowUpReminder(app);
     }
 
     if (app.status !== prevStage) {

@@ -139,6 +139,11 @@ router.post('/login', async (req, res, next) => {
  */
 router.post('/demo', async (req, res, next) => {
   try {
+    const demoEnabled =
+      process.env.ENABLE_DEMO_LOGIN === 'true' || process.env.NODE_ENV === 'test';
+    if (!demoEnabled) {
+      return res.status(404).json({ error: 'Demo authentication is disabled in this environment.' });
+    }
     const target = String(req.body?.account || '').trim().toLowerCase();
     if (!DEMO_ACCOUNTS.includes(target)) {
       return res.status(403).json({ error: 'Requested account is not enabled for demo sign-in.' });

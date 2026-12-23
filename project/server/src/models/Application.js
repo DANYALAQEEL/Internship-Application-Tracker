@@ -228,6 +228,11 @@ const reminderSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+    source: {
+      type: String,
+      enum: ['manual', 'followUp', 'opportunity'],
+      default: 'manual',
+    },
   },
   {
     timestamps: true,

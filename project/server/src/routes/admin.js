@@ -17,9 +17,10 @@ router.get('/overview', async (_req, res, next) => {
   try {
     const [users, applications, opportunities] = await Promise.all([
       User.find().sort({ createdAt: -1 }),
+      // Data minimization: select only non-sensitive cohort fields (never privateNotes, notes, checklists, or reminders)
       Application.find()
-        .select('-privateNotes')
-        .populate('userId', 'username displayName email')
+        .select('userId company position status applicationDate workMode priority interviews._id')
+        .populate('userId', 'username displayName')
         .sort({ applicationDate: -1 }),
       Opportunity.find().sort({ featured: -1, deadline: 1 }),
     ]);

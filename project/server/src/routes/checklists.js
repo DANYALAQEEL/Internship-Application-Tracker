@@ -85,10 +85,16 @@ router.post('/:id/items', async (req, res, next) => {
     if (!app) return;
 
     const { label, category = 'Other', completed = false, documentUrl = '' } = req.body || {};
+    if (typeof completed !== 'boolean') {
+      return res.status(422).json({
+        error: 'Validation failed.',
+        errors: { completed: 'completed must be a boolean value.' },
+      });
+    }
     app.checklist.push({
       label,
       category,
-      completed: Boolean(completed),
+      completed,
       documentUrl,
     });
 

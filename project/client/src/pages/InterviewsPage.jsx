@@ -24,7 +24,7 @@ export function InterviewsPage() {
     setLoading(true);
     setError('');
     try {
-      const data = await apiFetch('/api/applications/interviews/upcoming');
+      const data = await apiFetch('/api/applications/interviews');
       setInterviews(data.interviews || []);
     } catch (err) {
       setError(err.message || 'Could not load interview schedule.');
