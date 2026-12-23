@@ -16,7 +16,7 @@ router.use(requireAuth);
 router.get('/analytics/resumes', async (req, res, next) => {
   try {
     const apps = await Application.find({ userId: req.user._id }).select(
-      'status resumeVersion checklist'
+      'status resumeVersion checklist stageHistory interviews'
     );
 
     const versionMap = new Map();
@@ -32,9 +32,17 @@ router.get('/analytics/resumes', async (req, res, next) => {
       }
       const entry = versionMap.get(ver);
       entry.total += 1;
-      const reachedCallback = app.status === 'Interview' || app.status === 'Offered';
+      const historyStages = (app.stageHistory || []).map((h) => h.toStage);
+      const reachedCallback =
+        app.status === 'Interview' ||
+        app.status === 'Offered' ||
+        historyStages.includes('Interview') ||
+        historyStages.includes('Offered') ||
+        (app.interviews || []).length > 0;
+      const reachedOffer =
+        app.status === 'Offered' || historyStages.includes('Offered');
       if (reachedCallback) entry.interviews += 1;
-      if (app.status === 'Offered') entry.offers += 1;
+      if (reachedOffer) entry.offers += 1;
 
       const list = app.checklist || [];
       const pct = list.length

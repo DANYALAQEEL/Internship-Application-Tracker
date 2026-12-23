@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Course** | CS 344 — Web Engineering (Fall 2026) · Group Project (100 Marks) |
 | **Approved Topic** | **Idea #11 — Internship Application Tracker** (*Full-Stack Group Product Extension*) |
-| **Instructor & Class** | Dr. Khurram Shahzad · BESE-15B / BESE-15AB (NUST SEECS) |
+| **Instructor & Class** | Dr. Khurram Shahzad · BESE-15B (NUST SEECS) |
 | **Live Group Project (v4.0)** | **[https://interntrack-v4.onrender.com](https://interntrack-v4.onrender.com)** · Health: [`/api/health`](https://interntrack-v4.onrender.com/api/health) |
 | **Repository & Release Tag** | [https://github.com/DANYALAQEEL/Internship-Application-Tracker](https://github.com/DANYALAQEEL/Internship-Application-Tracker) · Tag: `v4-group-project` |
 
@@ -77,10 +77,12 @@ npm run build
 cd ../server
 npm ci
 cp .env.example .env      # set a 32+ char JWT_SECRET & ENABLE_DEMO_LOGIN=true for local demo
-npm run seed:reset        # seeds 5 accounts, 12 applications, and 6 public opportunities
+npm run seed:reset        # WARNING: wipes existing collections; run only on a disposable local/demo DB
 npm test                  # runs 5 test files / 9 suites / 50 integration tests
 npm start                 # serves API + React app on http://127.0.0.1:5050
 ```
+
+> **Safety & Demo Note:** `npm run seed:reset` resets collections and must only be executed against a disposable local or demonstration database — never against real user data. Public demo accounts (`ENABLE_DEMO_LOGIN=true`) contain synthetic records strictly for academic evaluation.
 
 ### Demo Accounts (Local & Live Demo Password: `InternTrack#2026`)
 - **`danyal`** — Danyal Aqeel (`student`, 6 applications across stages, checklists, reminders & private notes)

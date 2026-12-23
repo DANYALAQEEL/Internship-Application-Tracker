@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Course** | CS 344 — Web Engineering (Fall 2026) · Group Project (100 Marks) |
 | **Approved Idea** | **#11 — Internship Application Tracker** (*Group-Level Product Extension*) |
-| **Instructor / Class** | Dr. Khurram Shahzad · BESE-15AB |
+| **Instructor / Class** | Dr. Khurram Shahzad · BESE-15B |
 | **Team Members** | **Danyal Aqeel** (`503823`, `@DANYALAQEEL`, Lead Architect · Issues #1–#2) · **Murshad Aziz** (`508792`, `@murshadaziz`, Document Readiness & Analytics · PR #7, Issues #3–#4) · **Manahil Faran** (`511190`, `@manahilfaran`, Deadlines, Privacy Vault & Exports · PR #8, Issues #5–#6) |
 | **Live Group Project URL** | **[https://interntrack-v4.onrender.com](https://interntrack-v4.onrender.com)** (Render Free Web Service + MongoDB Atlas `interntrack_project`; first request after idle may take ~50 s) |
 | **Health Check Endpoint** | [https://interntrack-v4.onrender.com/api/health](https://interntrack-v4.onrender.com/api/health) (`version: "4.0.0"`) |
@@ -21,10 +21,10 @@ InternTrack v4.0 delivers four integrated product upgrades over Assignment 3:
 
 | Module | Owner | Added Workflows & Course Concepts |
 | :--- | :--- | :--- |
-| **1. Interactive Kanban Stage Pipeline & Stage Transition Audit Trail** | **Danyal Aqeel** | Expands stages to a 7-stage pipeline (`Wishlist` → `Applied` → `Online Assessment` → `Under Review` → `Interview` → `Offered` → `Rejected`), adds a Table ↔ Kanban board switcher, validates state transitions via `PATCH /api/applications/:id/stage`, and records an immutable `stageHistory[]` audit log with computed hours/days spent per stage (`GET /api/applications/:id/history`). |
+| **1. Interactive Kanban Stage Pipeline & Stage Transition Audit Trail** | **Danyal Aqeel** | Expands stages to a 7-stage pipeline (`Wishlist` → `Applied` → `Online Assessment` → `Under Review` → `Interview` → `Offered` → `Rejected`), adds a Table ↔ Kanban board switcher, validates state transitions via `PATCH /api/applications/:id/stage`, and records an application-managed, append-only `stageHistory[]` transition log with computed hours/days spent per stage (`GET /api/applications/:id/history`). |
 | **2. Document & Readiness Checklist + Resume Version Analytics** | **Murshad** | Adds a per-application `checklist[]` subdocument array (*Tailored Resume, Cover Letter, Transcript, Portfolio Link, Referral* + custom items with validated `http/https` URLs), computes live `checklistSummary` readiness scores (`0–100%`), tags `resumeVersion` (`SWE_Backend_v3.pdf`), and aggregates interview callback conversion by resume version (`GET /api/checklists/analytics/resumes`). |
 | **3. Deadlines & Reminders Action Center** | **Manahil** | Adds typed `reminders[]` subdocuments (*Deadline, Assessment, Follow-up, Interview Prep, Offer Decision*), computes server-side urgency (`overdue`, `due_today`, `due_soon`, `upcoming`, `completed`), surfaces a live urgent-alert badge in the sidebar, and supports 1-click completion and `+2d` snoozing (`POST /api/reminders/:appId/:remId/snooze`). |
-| **4. Strict Owner-Only Private Notes Vault & Safe CSV/JSON/PDF Export** | **Manahil** | Separates public progress `notes` from confidential **`privateNotes`** (stipend floors, personal interview reflections, referral contacts). Enforces owner-scoped visibility via `Application.methods.toSafeJSON(viewerId)` and `.select('-privateNotes')` on Admin cohort queries so **even Admins cannot read another user's private notes**. Adds `GET /api/exports/applications.csv` (with CSV formula-injection neutralization) and `GET /api/exports/applications.json` alongside printable PDF reports. |
+| **4. Strict Owner-Only Private Notes Vault & Safe CSV/JSON/PDF Export** | **Manahil Faran** | Separates public progress `notes` from confidential **`privateNotes`** (stipend floors, personal interview reflections, referral contacts). Enforces owner-scoped visibility via `Application.methods.toSafeJSON(viewerId)` and explicit field allow-list minimization (`.select('userId company position status applicationDate workMode priority interviews._id')`) on Admin cohort queries so **even Admins never receive student private notes**. Adds `GET /api/exports/applications.csv` (with CSV formula-injection mitigation) and `GET /api/exports/applications.json` alongside printable PDF reports. |
 
 ---
 
@@ -41,7 +41,7 @@ Express REST API (Helmet, Same-Origin CORS, Rate Limit, Cookie Parser)
    ├── /api/checklists/*    -> Document readiness items, 5-item template, resume callback analytics
    ├── /api/reminders/*     -> Urgency classification, overdue filter, +2d snooze, completion toggle
    ├── /api/exports/*       -> Formula-safe CSV & JSON downloads (opt-in owner privateNotes)
-   └── /api/admin/*         -> requireRole('admin') cohort overview (.select('-privateNotes')) & postings
+   └── /api/admin/*         -> requireRole('admin') minimized cohort overview (explicit field allow-list) & postings
    │
    ▼
 MongoDB (Mongoose 8 Schemas + Validators + Compound Indexes)
@@ -84,9 +84,11 @@ npm run build
 cd ../server
 npm ci
 cp .env.example .env   # set a 32+ char JWT_SECRET and ENABLE_DEMO_LOGIN=true for local demo
-npm run seed:reset     # seeds 5 accounts (danyal, murshad, manahil, ayesha, admin), 12 apps, 6 public roles
+npm run seed:reset     # WARNING: destructive reset; run only on a disposable local/demo database
 npm start              # serves both API (/api/*) and built React client on http://127.0.0.1:5050
 ```
+
+> **Note:** `npm run seed:reset` deletes existing records in the configured database and should only be used on disposable development/demo databases. Shared demo logins (`ENABLE_DEMO_LOGIN=true`) use synthetic academic sample data.
 
 ### 2. Development Mode (Two Terminals)
 Run `npm run dev` in `project/server` (`:5050`) and `npm run dev` in `project/client` (`:5174`, proxying `/api` to `:5050`).

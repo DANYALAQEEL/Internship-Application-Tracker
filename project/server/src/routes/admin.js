@@ -11,7 +11,7 @@ router.use(requireAuth, requireRole('admin'));
 /**
  * GET /api/admin/overview
  * Cohort-wide placement analytics for Career Advisors / Admins.
- * Explicitly excludes owner-only `privateNotes` via `.select('-privateNotes')` and `toSafeJSON(null)`.
+ * Enforces data minimization via explicit field allow-list (.select('userId company position status applicationDate workMode priority interviews._id')).
  */
 router.get('/overview', async (_req, res, next) => {
   try {

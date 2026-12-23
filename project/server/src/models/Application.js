@@ -432,5 +432,12 @@ applicationSchema.methods.toSafeJSON = function toSafeJSON(viewerUserId) {
 
 applicationSchema.index({ userId: 1, status: 1 });
 applicationSchema.index({ userId: 1, applicationDate: -1 });
+applicationSchema.index(
+  { userId: 1, sourceOpportunityId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { sourceOpportunityId: { $type: 'objectId' } },
+  }
+);
 
 export const Application = mongoose.model('Application', applicationSchema);

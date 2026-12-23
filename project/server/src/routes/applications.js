@@ -441,6 +441,11 @@ router.post('/from-opportunity/:opportunityId', async (req, res, next) => {
       application: created.toSafeJSON(req.user._id),
     });
   } catch (err) {
+    if (err && err.code === 11000) {
+      return res.status(409).json({
+        error: 'You are already tracking this internship opportunity.',
+      });
+    }
     return next(err);
   }
 });
