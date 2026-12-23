@@ -5,7 +5,9 @@
 | **Course** | CS 344 — Web Engineering (Fall 2026) · Group Project (100 Marks) |
 | **Approved Idea** | **#11 — Internship Application Tracker** (*Group-Level Product Extension*) |
 | **Instructor / Class** | Dr. Khurram Shahzad · BESE-15AB |
-| **Team Members** | **Danyal Aqeel** (`503823`, `@DANYALAQEEL`, Lead Architect · Issues #1–#2) · **Murshad Aziz** (`@murshadaziz`, Document Readiness & Analytics · PR #7, Issues #3–#4) · **Manahil** (`@manahilfaran`, Deadlines, Privacy Vault & Exports · PR #8, Issues #5–#6) |
+| **Team Members** | **Danyal Aqeel** (`503823`, `@DANYALAQEEL`, Lead Architect · Issues #1–#2) · **Murshad Aziz** (`508792`, `@murshadaziz`, Document Readiness & Analytics · PR #7, Issues #3–#4) · **Manahil Faran** (`511190`, `@manahilfaran`, Deadlines, Privacy Vault & Exports · PR #8, Issues #5–#6) |
+| **Live Group Project URL** | **[https://interntrack-v4.onrender.com](https://interntrack-v4.onrender.com)** (Render Free Web Service + MongoDB Atlas `interntrack_project`; first request after idle may take ~50 s) |
+| **Health Check Endpoint** | [https://interntrack-v4.onrender.com/api/health](https://interntrack-v4.onrender.com/api/health) (`version: "4.0.0"`) |
 | **Baseline Extended** | Extends Assignment 3 (`assignment-3/`, tag `v3-assignment-3`) while preserving `assignment-1/`, `assignment-2/`, and `assignment-3/` untouched |
 
 ---
@@ -102,9 +104,9 @@ Executes 5 isolated Supertest files against dedicated test databases:
 - `tests/hardening-regressions.test.js` (11 regression tests `T40–T50`: `0/5` initial readiness, `followUpDate` reminder sync/clear, reminder `403` & snooze `422`, JSON default/opt-in private notes, `HttpOnly` cookie lifecycle, Admin data minimization, upcoming-only interviews, and strict boolean validation)
 
 ### Demo Accounts (Shared Password: `InternTrack#2026`)
-- `danyal` — Student / Team Lead (6 applications across stages, checklists, reminders, private notes)
-- `murshad` — Student / Team Member (2 applications with tailored backend/cloud resume tags)
-- `manahil` — Student / Team Member (2 applications with offer deadline reminders & private vault notes)
+- `danyal` — Danyal Aqeel, Team Lead (`503823`, 6 applications across stages, checklists, reminders, private notes)
+- `murshad` — Murshad Aziz (`508792`, 2 applications with tailored backend/cloud resume tags)
+- `manahil` — Manahil Faran (`511190`, 2 applications with offer deadline reminders & private vault notes)
 - `admin` — Career Placement Office (department-wide analytics & public board management; cannot read student `privateNotes`)
 
 ---
