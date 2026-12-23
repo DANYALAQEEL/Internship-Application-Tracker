@@ -18,3 +18,25 @@ services:
         value: 7d
       - key: MONGODB_URI
         sync: false
+
+  - type: web
+    name: interntrack-v4
+    runtime: node
+    plan: free
+    rootDir: project
+    buildCommand: npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server install
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: ENABLE_DEMO_LOGIN
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGODB_URI
+        sync: false

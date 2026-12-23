@@ -292,7 +292,7 @@ export function AuthPage() {
               >
                 <span className="flex items-center gap-2.5">
                   <UserCircle size={19} className="text-cyan-300" weight="duotone" />
-                  <span className="text-xs font-semibold text-white">Murshad</span>
+                  <span className="text-xs font-semibold text-white">Murshad Aziz</span>
                 </span>
                 <span className="text-[11px] font-mono-num text-cyan-300">Member · 2 apps</span>
               </button>
@@ -305,7 +305,7 @@ export function AuthPage() {
               >
                 <span className="flex items-center gap-2.5">
                   <UserCircle size={19} className="text-sky-300" weight="duotone" />
-                  <span className="text-xs font-semibold text-white">Manahil</span>
+                  <span className="text-xs font-semibold text-white">Manahil Faran</span>
                 </span>
                 <span className="text-[11px] font-mono-num text-sky-300">Member · 2 apps</span>
               </button>

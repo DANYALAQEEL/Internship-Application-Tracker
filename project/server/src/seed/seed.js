@@ -43,8 +43,8 @@ export async function seedDatabase({ reset = false } = {}) {
     },
     {
       username: 'murshad',
-      displayName: 'Murshad',
-      email: 'murshad@seecs.edu.pk',
+      displayName: 'Murshad Aziz',
+      email: 'murshad.aziz@seecs.edu.pk',
       passwordHash,
       role: 'student',
       university: 'NUST SEECS',
@@ -52,8 +52,8 @@ export async function seedDatabase({ reset = false } = {}) {
     },
     {
       username: 'manahil',
-      displayName: 'Manahil',
-      email: 'manahil@seecs.edu.pk',
+      displayName: 'Manahil Faran',
+      email: 'manahil.faran@seecs.edu.pk',
       passwordHash,
       role: 'student',
       university: 'NUST SEECS',
