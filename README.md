@@ -33,6 +33,21 @@ All four stages of Idea #11 remain intact and runnable in this repository:
 | **Assignment 2** | [`assignment-2/`](assignment-2/) | **PHP 8.5 + PDO SQLite:** Async `fetch()`, server-side validation, HTML output encoding, session auth, CSRF protection (`245/245` tests) | [`assignment-2/README.md`](assignment-2/README.md) | [interntrack-a2.onrender.com](https://interntrack-a2.onrender.com) |
 | **Assignment 1** | [`assignment-1/`](assignment-1/) | **Client-Side Web App:** Semantic HTML5, responsive CSS Grid/Flexbox, vanilla ES6+ JavaScript, wireframes & WDLC design notes | [`assignment-1/README.md`](assignment-1/README.md) | [GitHub Pages](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
 
+### Group Members' Individual Assignments (A1–A3) & Collective Project Matrix
+
+| Group Member & Assigned Idea | Stage | GitHub Repository | Live Deployed Link |
+| :--- | :--- | :--- | :--- |
+| **Danyal Aqeel** (`503823`)<br>Idea #11 — *Internship Application Tracker* | **Assignment 1** (HTML/CSS/JS) | [DANYALAQEEL/Internship-Application-Tracker (`assignment-1`)](https://github.com/DANYALAQEEL/Internship-Application-Tracker/tree/main/assignment-1) | [https://danyalaqeel.github.io/Internship-Application-Tracker/](https://danyalaqeel.github.io/Internship-Application-Tracker/) |
+| **Danyal Aqeel** (`503823`) | **Assignment 2** (PHP 8.5 + SQLite) | [DANYALAQEEL/Internship-Application-Tracker (`assignment-2`)](https://github.com/DANYALAQEEL/Internship-Application-Tracker/tree/main/assignment-2) | [https://interntrack-a2.onrender.com](https://interntrack-a2.onrender.com) |
+| **Danyal Aqeel** (`503823`) | **Assignment 3** (MERN) | [DANYALAQEEL/Internship-Application-Tracker (`assignment-3`)](https://github.com/DANYALAQEEL/Internship-Application-Tracker/tree/main/assignment-3) | [https://interntrack-a3.onrender.com](https://interntrack-a3.onrender.com) |
+| **Murshad Aziz** (`508792`)<br>Idea #22 — *Student Club Equipment Lending* | **Assignment 1** (HTML/CSS/JS) | [murshadaziz/Student-Club-Equipment-Lending (`assignment-1`)](https://github.com/murshadaziz/Student-Club-Equipment-Lending/tree/assignment-1) | None *(Local static app)* |
+| **Murshad Aziz** (`508792`) | **Assignment 2** (PHP + SQLite) | [murshadaziz/Student-Club-Equipment-Lending (`assignment-2`)](https://github.com/murshadaziz/Student-Club-Equipment-Lending/tree/assignment-2) | None *(Local PHP demo)* |
+| **Murshad Aziz** (`508792`) | **Assignment 3** (MERN) | [murshadaziz/Student-Club-Equipment-Lending (`main`)](https://github.com/murshadaziz/Student-Club-Equipment-Lending/tree/main) | [https://student-club-equipment-lending.onrender.com/](https://student-club-equipment-lending.onrender.com/) |
+| **Manahil Faran** (`511190`)<br>Idea #27 — *Restaurant Menu & Allergy Guide* | **Assignment 1** (HTML/CSS/JS) | [manahilfaran/Restaurant-Menu-And-Allergy-Guide](https://github.com/manahilfaran/Restaurant-Menu-And-Allergy-Guide) | [https://manahilfaran.github.io/Restaurant-Menu-And-Allergy-Guide/](https://manahilfaran.github.io/Restaurant-Menu-And-Allergy-Guide/) |
+| **Manahil Faran** (`511190`) | **Assignment 2** (PHP 8.5 + SQLite) | [manahilfaran/Margalla-Table-Assignment-2](https://github.com/manahilfaran/Margalla-Table-Assignment-2) | None *(Local PHP demo)* |
+| **Manahil Faran** (`511190`) | **Assignment 3** (MERN) | [manahilfaran/Margalla-Table-Assignment-3](https://github.com/manahilfaran/Margalla-Table-Assignment-3) | [https://margalla-table.onrender.com](https://margalla-table.onrender.com) |
+| **All 3 Group Members** *(Danyal, Murshad & Manahil)*<br>Idea #11 Extension — *InternTrack v4.0* | **Collective Group Project** (MERN v4.0) | [DANYALAQEEL/Internship-Application-Tracker (`project/`, Tag `v4-group-project`)](https://github.com/DANYALAQEEL/Internship-Application-Tracker/tree/main/project) | **[https://interntrack-v4.onrender.com](https://interntrack-v4.onrender.com)** |
+
 > *(Note: Render free-tier web services sleep after 15 minutes of inactivity; the first visit after an idle period may take ~45–50 seconds to wake up.)*
 
 ---
